@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December Physical Meetup Poll &amp; Ideas Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">December 2026 Gathering</div>
+      <h1>December Meetup Poll &amp; Idea Board</h1>
+      <p>
+        Let’s lock in a date to meet physically, get to know one another, and share 1–2 ideas for what we can build or do together.
+      </p>
+      <div class="hero-actions">
+        <button id="exportBtn" class="btn btn-secondary" type="button">
+          Copy WhatsApp / Telegram Summary
+        </button>
+        <button id="resetBtn" class="btn btn-ghost" type="button" title="Clear saved browser responses">
+          Reset Demo Data
+        </button>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Left Column: Submission Form -->
+      <section class="card form-card">
+        <h2>1. Cast Your Vote &amp; Share Ideas</h2>
+        <form id="pollForm">
+          <div class="form-group">
+            <label for="memberName">Your Name or Handle *</label>
+            <input
+              type="text"
+              id="memberName"
+              placeholder="e.g., Alex M. / @alex"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Which December dates work for you? * <span class="hint">(Select all that apply)</span></label>
+            <div class="checkbox-grid" id="dateOptions">
+              <label class="option-tile">
+                <input type="checkbox" name="dates" value="Sat, Dec 12" />
+                <span>Sat, Dec 12</span>
+              </label>
+              <label class="option-tile">
+                <input type="checkbox" name="dates" value="Sun, Dec 13" />
+                <span>Sun, Dec 13</span>
+              </label>
+              <label class="option-tile">
+                <input type="checkbox" name="dates" value="Sat, Dec 19" />
+                <span>Sat, Dec 19</span>
+              </label>
+              <label class="option-tile">
+                <input type="checkbox" name="dates" value="Sun, Dec 20" />
+                <span>Sun, Dec 20</span>
+              </label>
+              <label class="option-tile">
+                <input type="checkbox" name="dates" value="Sat, Dec 26" />
+                <span>Sat, Dec 26</span>
+              </label>
+              <label class="option-tile">
+                <input type="checkbox" name="dates" value="Sun, Dec 27" />
+                <span>Sun, Dec 27</span>
+              </label>
+              <label class="option-tile unavailable-tile">
+                <input type="checkbox" name="dates" value="Unavailable in Dec" id="unavailableCheck" />
+                <span>Unavailable this December</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred Time &amp; Vibe *</label>
+            <div class="radio-stack">
+              <label class="option-tile">
+                <input type="radio" name="timeSlot" value="Morning Coffee / Brunch (10 AM – 1 PM)" required />
+                <span>Morning Coffee / Brunch (10 AM – 1 PM)</span>
+              </label>
+              <label class="option-tile">
+                <input type="radio" name="timeSlot" value="Afternoon Hangout / Lunch (2 PM – 5 PM)" />
+                <span>Afternoon Hangout / Lunch (2 PM – 5 PM)</span>
+              </label>
+              <label class="option-tile">
+                <input type="radio" name="timeSlot" value="Evening Dinner / Drinks (6 PM onwards)" />
+                <span>Evening Dinner / Drinks (6 PM onwards)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="venueSuggestion">Suggested Venue or Central Area</label>
+            <input
+              type="text"
+              id="venueSuggestion"
+              placeholder="e.g., Java House Kilimani, Arboretum, or quiet garden café"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ideaOne">Idea #1 to Discuss *</label>
+              <input
+                type="text"
+                id="ideaOne"
+                placeholder="e.g., Monthly skill-share & networking"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="ideaTwo">Idea #2 <span class="hint">(Optional)</span></label>
+              <input
+                type="text"
+                id="ideaTwo"
+                placeholder="e.g., Joint side-project collaboration"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="extraSuggestions">More Suggestions (Budget, Format, Icebreakers)</label>
+            <textarea
+              id="extraSuggestions"
+              rows="3"
+              placeholder="e.g., Everyone covers their own bill; keep pitches to 3 mins each so we have plenty of time to mingle."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Submit Vote &amp; Ideas
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Results & Ideas Feed -->
+      <section class="results-column">
+        <div class="card">
+          <div class="card-header">
+            <h2>2. Live Poll Standings</h2>
+            <span class="pill" id="totalParticipants">0 Responses</span>
+          </div>
+
+          <div class="winner-banner" id="leadingSummary">
+            Waiting for votes...
+          </div>
+
+          <h3>Date Availability</h3>
+          <div id="dateResults" class="bars-container"></div>
+
+          <h3 class="mt-20">Preferred Time Slot</h3>
+          <div id="timeResults" class="bars-container"></div>
+        </div>
+
+        <div class="card">
+          <h2>3. Suggested Venues</h2>
+          <ul id="venueList" class="tag-list"></ul>
+        </div>
+
+        <div class="card">
+          <h2>4. Member Ideas &amp; Suggestions</h2>
+          <div id="ideasFeed" class="ideas-feed"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
